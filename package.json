@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "tsx scripts/check-unique-images.ts",
+    "test": "tsx scripts/check-unique-images.ts && tsx scripts/check-explainers.ts",
     "infographics": "node scripts/make-infographics.mjs"
   },
   "dependencies": {

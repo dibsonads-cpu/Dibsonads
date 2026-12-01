@@ -17,16 +17,18 @@ export function fallbackExplainer(entry: {
   sourceName: string;
   regionNote?: string;
 }): Explainer {
-  const facts = entry.bullets.join(" ");
+  const oneLine = entry.bullets[0] ?? entry.headline;
+  const rest = entry.bullets.slice(1);
+  const where = entry.regionNote?.replace(/\.$/, "");
   return {
-    oneLine: entry.bullets[0] ?? entry.headline,
-    whatItIs: facts,
-    onPlatform: entry.regionNote
-      ? `On ${entry.platform}, ${entry.regionNote.charAt(0).toLowerCase()}${entry.regionNote.slice(1)}`
+    oneLine,
+    whatItIs: rest.length > 0 ? `${entry.headline}. ${rest.join(" ")}` : `${entry.headline}. The source is ${entry.sourceName}.`,
+    onPlatform: where
+      ? `On ${entry.platform}, ${where}.`
       : `This sits on ${entry.platform}. The description above is taken from ${entry.sourceName}.`,
-    agencies: "Brief the team with the one-line summary, then read the source before you change a live campaign or a client deck.",
-    brands: "Ask whether this is switched on in the markets you buy, and what asset it needs, before you promise it in a plan.",
-    amplify: "Try it next to the campaign you already run, and judge it on the job the announcement says it is for.",
+    agencies: `Read the ${entry.sourceName} source for “${entry.headline}” before you change a live campaign or a client deck.`,
+    brands: `Ask whether “${entry.headline}” is switched on in the markets you buy, and what asset it needs, before you promise it in a plan.`,
+    amplify: `Try “${entry.headline}” next to the campaign you already run, and judge it on the job ${entry.sourceName} says it is for.`,
     inferred: ["agencies", "brands", "amplify"],
   };
 }

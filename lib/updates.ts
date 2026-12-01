@@ -1,4 +1,5 @@
 import { buildExtra } from "@/lib/extra-launches";
+import { launchExplainers } from "@/lib/launch-explainers";
 import { headlines, marketOverrides } from "@/lib/headlines";
 import { fallbackExplainer, type Explainer } from "@/lib/explain";
 import { infographicFor } from "@/lib/infographics";
@@ -642,6 +643,7 @@ export const updates: Launch[] = [
 for (const item of updates) {
   if (headlines[item.slug]) item.headline = headlines[item.slug];
   if (marketOverrides[item.slug]) item.markets = marketOverrides[item.slug];
+  if (launchExplainers[item.slug]) item.explainer = launchExplainers[item.slug];
 }
 
 export type LaunchUpdate = Launch;
