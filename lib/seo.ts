@@ -50,6 +50,12 @@ export function buildMetadata({
   };
 }
 
+/** Calendar days are stored without a clock time. Article JSON-LD uses midnight UTC, the same instant the visible dates use. */
+export function schemaDateTime(iso: string) {
+  if (iso.includes("T")) return iso;
+  return `${iso}T00:00:00Z`;
+}
+
 export function formatDate(iso: string) {
   return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",

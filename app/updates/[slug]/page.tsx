@@ -10,8 +10,8 @@ import { guides } from "@/lib/learn";
 import { marketsLine } from "@/lib/markets";
 import { getPlatform } from "@/lib/platforms";
 import { channelLabel, regionLabel } from "@/lib/taxonomy";
-import { formatLaunchDate, getUpdate, updates } from "@/lib/updates";
-import { absoluteUrl, buildMetadata } from "@/lib/seo";
+import { formatLaunchDate, getUpdate, relatedLaunches, updates } from "@/lib/updates";
+import { absoluteUrl, buildMetadata, schemaDateTime } from "@/lib/seo";
 
 export function generateStaticParams() {
   return updates.map((update) => ({ slug: update.slug }));
@@ -36,33 +36,64 @@ export default async function UpdatePage({ params }: { params: Promise<{ slug: s
   if (!update) notFound();
 
   const platform = update.platformSlug ? getPlatform(update.platformSlug) : undefined;
+  const hub = platform
+    ? { href: `/platforms/${platform.slug}`, name: platform.name }
+    : { href: `/?platform=${encodeURIComponent(update.platform)}`, name: update.platform };
+  const related = relatedLaunches(update.slug);
   const relatedGuides = guides.filter((guide) => guide.relatedUpdateSlugs.includes(update.slug));
   const relatedCases = casesForLaunch(update.slug);
   const url = absoluteUrl(`/updates/${update.slug}`);
+  const published = schemaDateTime(update.date);
+  const org = {
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: siteConfig.url,
+  };
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    headline: update.headline,
-    description: update.explainer.oneLine,
-    datePublished: update.date,
-    dateModified: update.date,
-    mainEntityOfPage: url,
-    url,
-    image: update.image.type === "logo" ? absoluteUrl(update.image.src) : update.image.src,
-    author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    citation: update.sourceUrl,
-    isBasedOn: update.sourceUrl,
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        headline: update.headline,
+        description: update.explainer.oneLine,
+        datePublished: published,
+        dateModified: published,
+        mainEntityOfPage: url,
+        url,
+        image: update.image.type === "logo" ? absoluteUrl(update.image.src) : update.image.src,
+        author: org,
+        publisher: org,
+        citation: update.sourceUrl,
+        isBasedOn: update.sourceUrl,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+          { "@type": "ListItem", position: 2, name: hub.name, item: absoluteUrl(hub.href) },
+          { "@type": "ListItem", position: 3, name: update.headline, item: url },
+        ],
+      },
+    ],
   };
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
       <JsonLd data={jsonLd} />
-      <p className="text-sm font-bold">
-        <Link href="/" className="underline">Desk</Link>
-        <span> / {update.platform}</span>
-      </p>
+      <nav aria-label="Breadcrumb" className="text-sm font-bold">
+        <ol className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <li>
+            <Link href="/" className="underline">Home</Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link href={hub.href} className="underline">{hub.name}</Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li className="font-semibold text-ink/70">{update.headline}</li>
+        </ol>
+      </nav>
       <div className="relative mt-4 aspect-[8/5] overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm">
         <MediaVisual media={update.image} platform={update.platform} className="absolute inset-0" />
       </div>
@@ -91,12 +122,22 @@ export default async function UpdatePage({ params }: { params: Promise<{ slug: s
         {update.sourceName}
       </a>
       <div className="mt-8 flex flex-wrap gap-3 text-sm font-bold">
-        {platform ? (
-          <Link href={`/platforms/${platform.slug}`} className="chip rounded-full bg-white px-3 py-1">{platform.name} directory</Link>
-        ) : null}
+        <Link href={hub.href} className="chip rounded-full bg-white px-3 py-1">{hub.name} hub</Link>
         <Link href={`/?channel=${update.channel}`} className="chip rounded-full bg-white px-3 py-1">More {channelLabel(update.channel)}</Link>
         <Link href={`/?region=${update.region}`} className="chip rounded-full bg-white px-3 py-1">More in {regionLabel(update.region)}</Link>
       </div>
+      {related.length > 0 ? (
+        <section className="mt-10">
+          <h2 className="font-display text-2xl font-bold">Related launches</h2>
+          <ul className="mt-3 space-y-2">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/updates/${item.slug}`} className="font-bold text-violet underline">{item.headline}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       {relatedCases.length > 0 ? (
         <section className="mt-10">
           <h2 className="font-display text-2xl font-bold">Brand examples</h2>

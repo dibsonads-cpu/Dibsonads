@@ -650,6 +650,19 @@ export function getUpdate(slug: string) {
   return updates.find((update) => update.slug === slug);
 }
 
+export function relatedLaunches(slug: string) {
+  const current = updates.find((item) => item.slug === slug);
+  if (!current) return [];
+  const rest = updates.filter((item) => item.slug !== slug);
+  const byDate = (a: Launch, b: Launch) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.headline.localeCompare(b.headline));
+  const samePlatform = rest.filter((item) => item.platform === current.platform).sort(byDate);
+  const sameChannel = rest
+    .filter((item) => item.channel === current.channel && item.platform !== current.platform)
+    .sort(byDate);
+  const others = rest.filter((item) => item.platform !== current.platform && item.channel !== current.channel).sort(byDate);
+  return [...samePlatform, ...sameChannel, ...others].slice(0, 4);
+}
+
 export function updatesByDate() {
   return [...updates].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));
 }
