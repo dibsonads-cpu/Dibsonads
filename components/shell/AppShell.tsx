@@ -12,6 +12,7 @@ const tabs = [
   { href: "/cases", label: "Cases" },
   { href: "/platforms", label: "Platforms" },
   { href: "/learn", label: "Learn" },
+  { href: "/about", label: "About" },
   { href: "/saved", label: "Saved" },
 ];
 
@@ -64,6 +65,14 @@ function Icon({ name }: { name: string }) {
     return (
       <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden>
         <path d="M6 12h.01M12 12h.01M18 12h.01" {...common} />
+      </svg>
+    );
+  }
+  if (name === "About") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden>
+        <circle cx="12" cy="12" r="8" {...common} />
+        <path d="M12 11v5M12 8h.01" {...common} />
       </svg>
     );
   }
@@ -146,7 +155,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           type="button"
           onClick={() => setMoreOpen(true)}
           className={`flex min-h-16 flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-semibold ${
-            active("/platforms") || active("/saved") ? "text-coral" : "text-white/75"
+            active("/platforms") || active("/saved") || active("/about") ? "text-coral" : "text-white/75"
           }`}
         >
           <Icon name="More" />
@@ -160,6 +169,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <div className="mt-3 grid gap-2">
               <Link href="/platforms" onClick={() => setMoreOpen(false)} className="min-h-12 rounded-2xl bg-paper px-4 py-3 font-semibold">Platforms</Link>
               <Link href="/saved" onClick={() => setMoreOpen(false)} className="min-h-12 rounded-2xl bg-paper px-4 py-3 font-semibold">Saved</Link>
+              <Link href="/about" onClick={() => setMoreOpen(false)} className="min-h-12 rounded-2xl bg-paper px-4 py-3 font-semibold">About</Link>
             </div>
             <button type="button" className="mt-3 text-sm font-semibold" onClick={() => setMoreOpen(false)}>Close</button>
           </div>

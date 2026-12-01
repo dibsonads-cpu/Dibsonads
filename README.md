@@ -4,7 +4,7 @@ Verified paid media launches, practical channel guides, and an ad platform direc
 
 **Tagline:** Verified paid media launches. First dibs on new formats.
 
-The canonical site URL is `https://dibsonads.com`. Override it with `NEXT_PUBLIC_SITE_URL` (see `.env.example`). That value is used for canonical links, Open Graph URLs, the sitemap, robots, and RSS.
+The canonical site URL is `https://www.dibsonads.com`. The apex host redirects there. Override it with `NEXT_PUBLIC_SITE_URL` (see `.env.example`). That value is used for canonical links, Open Graph URLs, the sitemap, robots, and RSS. Set the same value on the Vercel project. An optional `INDEXNOW_KEY` serves `/{key}.txt` and lets `POST /api/indexnow` (with `Authorization: Bearer` that key) notify IndexNow. Leave it unset to do nothing, and do not commit the key.
 
 ## Stack
 
@@ -34,6 +34,8 @@ Each launch needs a plain-English explainer and a markets list. The card headlin
 | `explainer.brands` | What a brand can do next. |
 | `explainer.amplify` | How to use it in a live campaign. |
 | `explainer.inferred` | Put `"agencies"`, `"brands"`, or `"amplify"` here when that section is a suggestion rather than a fact in the source. The page labels those sections "Suggestion". |
+
+Write each explainer from that launch’s source. Do not copy the same paragraph onto two launches, and do not repeat the one-line summary as “What it is”. `npm test` fails if any explainer section is identical across launches, or if a market name is written “united States” or “united Kingdom”.
 
 New launches that are not part of the original list go in `lib/extra-launches.ts`.
 
@@ -88,11 +90,12 @@ If you add an official article image, put the source URL and the image URL in `a
 
 Guides render their own H2s, FAQ, and links to related launches and directory pages. A new guide object is enough; the learn index, sitemap, and static paths pick it up.
 
-Platforms have `featured` and `sponsored` flags. Both are false. The advertise page (`/advertise`) explains a future sponsored listing and shows the contact placeholder `TODO`.
+Platforms have `featured` and `sponsored` flags. Both are false. The advertise page (`/advertise`) explains a future sponsored listing. The contact address is `dibsonads@gmail.com`.
 
 ## Routes
 
 - `/` home
+- `/about` who runs the site, how launches are checked, and contact
 - `/cases` and `/cases/[slug]`
 - `/updates` and `/updates/[slug]` with channel and country filters
 - `/learn` and `/learn/[topic]`

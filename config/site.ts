@@ -1,4 +1,4 @@
-const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dibsonads.com";
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dibsonads.com";
 
 export const siteConfig = {
   name: "Dibs On Ads",
@@ -7,7 +7,7 @@ export const siteConfig = {
   description:
     "The launch desk for paid media. New ad products, formats, and policy changes across social, search, retail, programmatic, CTV, and AI — sourced, short, and first.",
   url: rawSiteUrl.replace(/\/$/, ""),
-  contactEmail: "TODO",
+  contactEmail: "dibsonads@gmail.com",
   social: {
     linkedin: "https://www.linkedin.com/company/dibs-on-ads",
     substack: "https://dibsonads.substack.com",

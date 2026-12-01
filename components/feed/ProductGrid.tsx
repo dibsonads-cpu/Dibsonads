@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import MediaVisual from "@/components/feed/MediaVisual";
 import SwipeDeck from "@/components/feed/SwipeDeck";
@@ -106,6 +106,12 @@ export default function ProductGrid({
     write({ ...filters, item: next.slug });
   }
 
+  function openQuick(event: MouseEvent<HTMLAnchorElement>, slug: string) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    write({ ...filters, item: slug });
+  }
+
   useEffect(() => {
     if (!open) return;
     function onKey(event: KeyboardEvent) {
@@ -151,18 +157,18 @@ export default function ProductGrid({
           {visible.map((item) => (
             <li key={item.slug} className="min-w-0">
               <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_10px_28px_rgba(20,26,42,0.12)]">
-                <button type="button" onClick={() => write({ ...filters, item: item.slug })} className="block w-full text-left">
+                <Link href={`/updates/${item.slug}`} onClick={(event) => openQuick(event, item.slug)} className="block w-full text-left text-inherit no-underline">
                   <div className="relative aspect-[8/5] overflow-hidden">
                     <MediaVisual media={item.image} platform={item.platform} className="absolute inset-0" />
                   </div>
-                </button>
+                </Link>
                 <div className="flex items-start gap-2 bg-white p-3">
-                  <button type="button" onClick={() => write({ ...filters, item: item.slug })} className="min-w-0 flex-1 text-left">
+                  <Link href={`/updates/${item.slug}`} onClick={(event) => openQuick(event, item.slug)} className="min-w-0 flex-1 text-left text-inherit no-underline">
                     <h2 className="line-clamp-3 text-[15px] font-semibold leading-snug">{item.headline}</h2>
                     <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink/50">
                       {item.platform} · {channelLabel(item.channel)}
                     </p>
-                  </button>
+                  </Link>
                   <button
                     type="button"
                     aria-label={saved.includes(item.slug) ? "Remove from saved" : "Save"}

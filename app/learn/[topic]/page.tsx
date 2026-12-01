@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 import { getGuide, guides } from "@/lib/learn";
 import { getPlatform } from "@/lib/platforms";
 import { getUpdate } from "@/lib/updates";
-import { absoluteUrl, buildMetadata, formatDate } from "@/lib/seo";
+import { absoluteUrl, buildMetadata, formatDate, schemaDateTime } from "@/lib/seo";
 
 export function generateStaticParams() {
   return guides.map((guide) => ({ topic: guide.slug }));
@@ -53,12 +53,12 @@ export default async function LearnTopicPage({
         "@type": "Article",
         headline: guide.title,
         description: guide.description,
-        datePublished: guide.updated,
-        dateModified: guide.updated,
+        datePublished: schemaDateTime(guide.updated),
+        dateModified: schemaDateTime(guide.updated),
         mainEntityOfPage: url,
         url,
-        author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-        publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+        author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url, email: siteConfig.contactEmail },
+        publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url, email: siteConfig.contactEmail },
       },
       {
         "@type": "HowTo",

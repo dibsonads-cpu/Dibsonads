@@ -32,7 +32,12 @@ export function buildMetadata({
   return {
     title: absolute ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      types: {
+        "application/rss+xml": absoluteUrl(siteConfig.rssPath),
+      },
+    },
     openGraph: {
       title,
       description,
@@ -48,6 +53,12 @@ export function buildMetadata({
       images: [image],
     },
   };
+}
+
+/** Calendar days are stored without a clock time. Article JSON-LD uses midnight UTC, the same instant the visible dates use. */
+export function schemaDateTime(iso: string) {
+  if (iso.includes("T")) return iso;
+  return `${iso}T00:00:00Z`;
 }
 
 export function formatDate(iso: string) {

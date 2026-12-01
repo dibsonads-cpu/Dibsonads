@@ -4,7 +4,7 @@ import MediaVisual from "@/components/feed/MediaVisual";
 import JsonLd from "@/components/JsonLd";
 import { caseStudies, getCase } from "@/lib/cases";
 import { getUpdate } from "@/lib/updates";
-import { absoluteUrl, buildMetadata } from "@/lib/seo";
+import { absoluteUrl, buildMetadata, schemaDateTime } from "@/lib/seo";
 
 export function generateStaticParams() {
   return caseStudies.map((item) => ({ slug: item.slug }));
@@ -30,7 +30,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: `${item.brand}: ${item.title}`, description: item.results, url, datePublished: item.date }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: `${item.brand}: ${item.title}`, description: item.results, url, datePublished: schemaDateTime(item.date) }} />
       <p className="text-sm font-bold">
         <Link href="/cases" className="underline">Case studies</Link>
         <span> / {item.brand}</span>

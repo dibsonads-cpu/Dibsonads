@@ -3,8 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Advertise and sponsor a listing",
-  description:
-    "Featured and sponsored placements on the Dibs On Ads platform directory. Contact email is not set yet.",
+  description: "Featured and sponsored placements on the Dibs On Ads platform directory.",
   path: "/advertise",
   kicker: "Advertise",
 });
@@ -25,10 +24,10 @@ export default function AdvertisePage() {
       <section className="sticker mt-8 rounded-3xl bg-sun p-6">
         <h2 className="font-display text-3xl font-bold">Contact</h2>
         <p className="mt-3 leading-7">
-          Email: <strong>{siteConfig.contactEmail}</strong>
-        </p>
-        <p className="mt-2 text-sm leading-6">
-          TODO — replace this placeholder before the offer goes live. No real address is published on purpose.
+          Email:{" "}
+          <a className="underline" href={`mailto:${siteConfig.contactEmail}`}>
+            {siteConfig.contactEmail}
+          </a>
         </p>
       </section>
     </main>

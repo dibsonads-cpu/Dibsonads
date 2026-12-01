@@ -1,4 +1,5 @@
 import { buildExtra } from "@/lib/extra-launches";
+import { launchExplainers } from "@/lib/launch-explainers";
 import { headlines, marketOverrides } from "@/lib/headlines";
 import { fallbackExplainer, type Explainer } from "@/lib/explain";
 import { infographicFor } from "@/lib/infographics";
@@ -642,12 +643,26 @@ export const updates: Launch[] = [
 for (const item of updates) {
   if (headlines[item.slug]) item.headline = headlines[item.slug];
   if (marketOverrides[item.slug]) item.markets = marketOverrides[item.slug];
+  if (launchExplainers[item.slug]) item.explainer = launchExplainers[item.slug];
 }
 
 export type LaunchUpdate = Launch;
 
 export function getUpdate(slug: string) {
   return updates.find((update) => update.slug === slug);
+}
+
+export function relatedLaunches(slug: string) {
+  const current = updates.find((item) => item.slug === slug);
+  if (!current) return [];
+  const rest = updates.filter((item) => item.slug !== slug);
+  const byDate = (a: Launch, b: Launch) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.headline.localeCompare(b.headline));
+  const samePlatform = rest.filter((item) => item.platform === current.platform).sort(byDate);
+  const sameChannel = rest
+    .filter((item) => item.channel === current.channel && item.platform !== current.platform)
+    .sort(byDate);
+  const others = rest.filter((item) => item.platform !== current.platform && item.channel !== current.channel).sort(byDate);
+  return [...samePlatform, ...sameChannel, ...others].slice(0, 4);
 }
 
 export function updatesByDate() {
