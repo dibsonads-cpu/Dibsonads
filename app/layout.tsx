@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Fraunces } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import AppShell from "@/components/shell/AppShell";
 import JsonLd from "@/components/JsonLd";
@@ -29,6 +30,11 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+  },
   alternates: {
     canonical: siteConfig.url,
     types: {
@@ -70,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={orgLd} />
         <AppShell>{children}</AppShell>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

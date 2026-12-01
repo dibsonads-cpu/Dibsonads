@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 import { guides } from "@/lib/learn";
 import { getPlatform, platforms, type CitedFact } from "@/lib/platforms";
 import { updates } from "@/lib/updates";
-import { absoluteUrl, buildMetadata, formatDate } from "@/lib/seo";
+import { absoluteUrl, buildMetadata, formatDate, schemaDateTime } from "@/lib/seo";
 
 export function generateStaticParams() {
   return platforms.map((platform) => ({ slug: platform.slug }));
@@ -67,12 +67,12 @@ export default async function PlatformPage({
         "@type": "Article",
         headline: `${platform.name} ad formats, specs, and budgets`,
         description: platform.summary,
-        dateModified: platform.reviewed,
-        datePublished: platform.reviewed,
+        dateModified: schemaDateTime(platform.reviewed),
+        datePublished: schemaDateTime(platform.reviewed),
         mainEntityOfPage: url,
         url,
-        author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-        publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+        author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url, email: siteConfig.contactEmail },
+        publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url, email: siteConfig.contactEmail },
       },
       {
         "@type": "BreadcrumbList",

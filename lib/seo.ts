@@ -32,7 +32,12 @@ export function buildMetadata({
   return {
     title: absolute ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      types: {
+        "application/rss+xml": absoluteUrl(siteConfig.rssPath),
+      },
+    },
     openGraph: {
       title,
       description,
