@@ -48,6 +48,7 @@ export default async function UpdatePage({ params }: { params: Promise<{ slug: s
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
+    email: siteConfig.contactEmail,
   };
 
   const jsonLd = {

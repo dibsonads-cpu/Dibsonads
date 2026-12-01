@@ -6,7 +6,7 @@ import { platforms } from "@/lib/platforms";
 import { updates } from "@/lib/updates";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["", "/map", "/dashboard", "/cases", "/platforms", "/learn", "/advertise"];
+  const staticPaths = ["", "/map", "/dashboard", "/cases", "/platforms", "/learn", "/about", "/advertise"];
   const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => ({
     url: `${siteConfig.url}${path || "/"}`.replace(/\/$/, "") || siteConfig.url,
     changeFrequency: path === "" ? "weekly" : "monthly",

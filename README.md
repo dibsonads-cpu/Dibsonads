@@ -90,11 +90,12 @@ If you add an official article image, put the source URL and the image URL in `a
 
 Guides render their own H2s, FAQ, and links to related launches and directory pages. A new guide object is enough; the learn index, sitemap, and static paths pick it up.
 
-Platforms have `featured` and `sponsored` flags. Both are false. The advertise page (`/advertise`) explains a future sponsored listing and shows the contact placeholder `TODO`.
+Platforms have `featured` and `sponsored` flags. Both are false. The advertise page (`/advertise`) explains a future sponsored listing. The contact address is `dibsonads@gmail.com`.
 
 ## Routes
 
 - `/` home
+- `/about` who runs the site, how launches are checked, and contact
 - `/cases` and `/cases/[slug]`
 - `/updates` and `/updates/[slug]` with channel and country filters
 - `/learn` and `/learn/[topic]`

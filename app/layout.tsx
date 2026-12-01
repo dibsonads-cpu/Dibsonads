@@ -58,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
+    email: siteConfig.contactEmail,
     description: siteConfig.description,
     slogan: siteConfig.tagline,
     sameAs: Object.values(siteConfig.social),
