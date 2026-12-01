@@ -1,4 +1,4 @@
-const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dibsonads.com";
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dibsonads.com";
 
 export const siteConfig = {
   name: "Dibs On Ads",

@@ -4,7 +4,7 @@ Verified paid media launches, practical channel guides, and an ad platform direc
 
 **Tagline:** Verified paid media launches. First dibs on new formats.
 
-The canonical site URL is `https://dibsonads.com`. Override it with `NEXT_PUBLIC_SITE_URL` (see `.env.example`). That value is used for canonical links, Open Graph URLs, the sitemap, robots, and RSS.
+The canonical site URL is `https://www.dibsonads.com`. The apex host redirects there. Override it with `NEXT_PUBLIC_SITE_URL` (see `.env.example`). That value is used for canonical links, Open Graph URLs, the sitemap, robots, and RSS. Set the same value on the Vercel project.
 
 ## Stack
 
