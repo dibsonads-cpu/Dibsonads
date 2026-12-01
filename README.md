@@ -35,6 +35,8 @@ Each launch needs a plain-English explainer and a markets list. The card headlin
 | `explainer.amplify` | How to use it in a live campaign. |
 | `explainer.inferred` | Put `"agencies"`, `"brands"`, or `"amplify"` here when that section is a suggestion rather than a fact in the source. The page labels those sections "Suggestion". |
 
+Write each explainer from that launch’s source. Do not copy the same paragraph onto two launches, and do not repeat the one-line summary as “What it is”. `npm test` fails if any explainer section is identical across launches, or if a market name is written “united States” or “united Kingdom”.
+
 New launches that are not part of the original list go in `lib/extra-launches.ts`.
 
 ## Add a case study
