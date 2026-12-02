@@ -1,21 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="TikTok MENA">
-  <defs>
-    <radialGradient id="g25" cx="82%" cy="42%" r="78%">
-      <stop offset="0%" stop-color="#fe2c55"/>
-      <stop offset="58%" stop-color="#111111"/>
-      <stop offset="100%" stop-color="#111111"/>
-    </radialGradient>
-  </defs>
-  <rect width="1600" height="1000" fill="#111111"/>
-  <rect width="1600" height="1000" fill="url(#g25)"/>
-  <circle cx="1460" cy="-80" r="460" fill="#ffffff" opacity="0.1"/>
-  <circle cx="80" cy="1080" r="360" fill="#000000" opacity="0.16"/>
-  <g fill="#ffffff">
-      <rect x="1180" y="560" width="78" height="250" rx="18"/>
-      <rect x="1290" y="420" width="78" height="390" rx="18"/>
-      <rect x="1400" y="280" width="78" height="530" rx="18"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="TikTok. MENA is live Logo Takeover · Prime Time">
+
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff1f4"/>
+        <stop offset="58%" stop-color="#fff7f5"/>
+        <stop offset="100%" stop-color="#e0fbff"/>
+      </linearGradient>
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1c1917" flood-opacity="0.16"/>
+      </filter>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#bg)"/>
+    <circle cx="224" cy="120" r="220" fill="#ffffff" opacity="0.38"/>
+    <circle cx="1376" cy="880" r="260" fill="#ffffff" opacity="0.28"/>
+  <g filter="url(#sh)" transform="translate(103.69 24) scale(0.81)">
+      <rect x="0" y="0" width="680" height="1180" rx="96" fill="#1c1917" />
+      <rect x="24" y="24" width="632" height="1132" rx="76" fill="#fff5f7" />
+      <rect x="246" y="40" width="188" height="28" rx="14" fill="#1c1917" />
+      <rect x="292" y="1104" width="96" height="10" rx="5" fill="#1c1917" opacity="0.28"/>
+      
+      <text x="52" y="140" fill="#78716c" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">App open</text>
+      <rect x="48" y="168" width="584" height="220" rx="32" fill="#fe2c55" />
+      <text x="340" y="250" fill="#ffffff" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="44" font-weight="700" text-anchor="middle">Logo Takeover</text>
+      <text x="340" y="310" fill="#ffffff" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="28" font-weight="400" text-anchor="middle">Brand on the open</text>
+      <rect x="48" y="420" width="584" height="120" rx="28" fill="#1c1917" />
+      <text x="76" y="478" fill="#ffffff" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="start">Prime Time</text>
+      <text x="76" y="516" fill="#25f4ee" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Now in MENA</text>
+      <rect x="48" y="564" width="584" height="120" rx="28" fill="#ffffff" />
+      <text x="76" y="622" fill="#1c1917" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="start">TopReach</text>
+      <text x="76" y="660" fill="#78716c" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">TopView and TopFeed</text>
+      <rect x="48" y="716" width="584" height="250" rx="32" fill="#ffffff" />
+      <text x="76" y="780" fill="#1c1917" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="start">Search Hub</text>
+      <rect x="76" y="808" width="528" height="80" rx="24" fill="#fff1f4" />
+      <text x="108" y="858" fill="#fe2c55" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">Brand page at the top</text>
+      <text x="52" y="1030" fill="#fe2c55" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">MENA</text>
+    
     </g>
-  <text x="72" y="118" fill="#ffffff" fill-opacity="0.82" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" letter-spacing="4">TIKTOK</text>
-  <text x="72" y="560" fill="#ffffff" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="188" font-weight="800">MENA</text>
+    <rect x="760" y="250" width="148" height="48" rx="24" fill="#fe2c55" /><text x="834" y="282" fill="#ffffff" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle">TIKTOK</text>
+    <text x="760" y="370" fill="#1c1917" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="78" font-weight="700" text-anchor="start">MENA</text>
+    <text x="760" y="456" fill="#0891b2" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="72" font-weight="700" text-anchor="start">is live</text>
+    <text x="760" y="570" fill="#44403c" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="start">Logo Takeover · Prime Time</text>
+  
 </svg>

@@ -2,7 +2,7 @@ import copy from "@/lib/infographic-copy.json";
 import type { LaunchMedia } from "@/lib/media";
 
 export const INFOGRAPHIC_LICENCE =
-  "Original Dibs On Ads infographic drawn for this item. Typography and simple shapes only. No people and no platform logos.";
+  "Original Dibs On Ads illustration of this product. Generic interface in platform colours, with the platform name in plain type. No people, no photographs, and no copied logo artwork.";
 
 const slugs = new Set(copy.map((item) => item.slug));
 

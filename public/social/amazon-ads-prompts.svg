@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-label="Amazon Ads. A prompt on the page Sponsored Products · US">
+
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff7ed"/>
+        <stop offset="58%" stop-color="#fffaf5"/>
+        <stop offset="100%" stop-color="#ffedd5"/>
+      </linearGradient>
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1c1917" flood-opacity="0.16"/>
+      </filter>
+    </defs>
+    <rect width="1080" height="1350" fill="url(#bg)"/>
+    <circle cx="280.8" cy="162" r="237.6" fill="#ffffff" opacity="0.38"/>
+    <circle cx="799.2" cy="1188" r="280.8" fill="#ffffff" opacity="0.28"/>
+  
+    <rect x="64" y="64" width="180.4" height="48" rx="24" fill="#232f3e" /><text x="154.2" y="96" fill="#ff9900" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle">AMAZON ADS</text>
+    <text x="64" y="188" fill="#1c1917" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="72" font-weight="700" text-anchor="start">A prompt</text>
+    <text x="64" y="266" fill="#c2410c" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="64" font-weight="700" text-anchor="start">on the page</text>
+    <text x="64" y="366" fill="#44403c" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="start">Sponsored Products · US</text>
+  <g filter="url(#sh)" transform="translate(64 434) scale(0.68)">
+      <rect x="0" y="0" width="1400" height="900" rx="36" fill="#ffffff" />
+      <rect x="0" y="0" width="1400" height="92" rx="36" fill="#232f3e" />
+      <rect x="0" y="48" width="1400" height="44" fill="#232f3e" />
+      <circle cx="44" cy="40" r="9" fill="#ff5f57" />
+      <circle cx="72" cy="40" r="9" fill="#febc2e" />
+      <circle cx="100" cy="40" r="9" fill="#28c840" />
+      <text x="700" y="52" fill="#ffffff" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Amazon</text>
+      
+      <rect x="40" y="130" width="640" height="700" rx="28" fill="#fff7ed" />
+      <text x="72" y="200" fill="#c2410c" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Sponsored</text>
+      <text x="72" y="270" fill="#1c1917" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="48" font-weight="700" text-anchor="start">Product</text>
+      <rect x="72" y="320" width="360" height="220" rx="24" fill="#ffedd5" />
+      <rect x="72" y="580" width="420" height="72" rx="36" fill="#ffffff" />
+      <text x="282" y="626" fill="#c2410c" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="middle">Ask about this</text>
+      <rect x="720" y="180" width="640" height="560" rx="32" fill="#ffffff" stroke="#ffedd5" stroke-width="4"/>
+      <text x="756" y="260" fill="#c2410c" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Sponsored prompt</text>
+      <text x="756" y="340" fill="#1c1917" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="40" font-weight="700" text-anchor="start">Opens an answer</text>
+      <text x="756" y="400" fill="#1c1917" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="40" font-weight="700" text-anchor="start">on the page</text>
+      <text x="756" y="490" fill="#78716c" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">Or a Rufus dialog</text>
+      <text x="756" y="560" fill="#232f3e" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">US open beta</text>
+      <text x="756" y="640" fill="#78716c" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">Sponsored Products</text>
+      <text x="756" y="678" fill="#78716c" fill-opacity="1" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">and Sponsored Brands</text>
+    
+    </g>
+</svg>
